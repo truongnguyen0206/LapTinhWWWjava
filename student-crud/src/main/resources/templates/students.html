@@ -17,8 +17,19 @@
     <div class="table-container">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2 class="text-primary fw-bold">Danh sách sinh viên</h2>
-            <button class="btn btn-success btn-sm">+ Thêm sinh viên</button>
+            <a th:href="@{/students/new}" class="btn btn-success btn-sm">+ Thêm sinh viên</a>
         </div>
+        <form th:action="@{/students}" method="get" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="keyword" th:value="${keyword}"
+                       class="form-control" placeholder="Nhập tên sinh viên cần tìm...">
+                <button class="btn btn-primary" type="submit">Tìm kiếm</button>
+                <a th:href="@{/students}" class="btn btn-secondary">Xóa bộ lọc</a>
+            </div>
+        </form>
+
+        <table class="table table-hover">
+        </table>
 
         <table class="table table-hover align-middle">
             <thead class="table-light">
@@ -39,6 +50,7 @@
                     <span class="badge bg-info text-dark" th:text="${s.age}"></span>
                 </td>
                 <td class="text-end">
+                    <a th:href="@{/students/edit/{id}(id=${s.id})}" class="btn btn-outline-warning btn-sm">Sửa</a>
                     <a class="btn btn-outline-danger btn-sm"
                        th:href="@{/students/delete/{id}(id=${s.id})}"
                        onclick="return confirm('Bạn có chắc chắn muốn xóa?')">

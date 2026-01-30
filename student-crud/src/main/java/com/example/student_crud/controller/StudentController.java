@@ -18,9 +18,23 @@ public class StudentController {
     private StudentService service;
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("students", service.getAll());
+    public String list(Model model, String keyword) {
+        if (keyword != null && !keyword.isEmpty()) {
+            model.addAttribute("students", service.searchByName(keyword));
+            model.addAttribute("keyword", keyword); // Để hiển thị lại từ khóa trên ô nhập
+        } else {
+            model.addAttribute("students", service.getAll());
+        }
         return "students";
+    }
+    @GetMapping("/edit/{id}")
+    public String editForm(@PathVariable Integer id, Model model) {
+        Student student = service.getById(id);
+        if (student != null) {
+            model.addAttribute("student", student);
+            return "student-form"; // Chúng ta sẽ tạo file HTML này
+        }
+        return "redirect:/students";
     }
 
     @PostMapping("/save")
@@ -33,6 +47,11 @@ public class StudentController {
     public String delete(@PathVariable Integer id) {
         service.delete(id);
         return "redirect:/students";
+    }
+    @GetMapping("/new")
+    public String createForm(Model model) {
+        model.addAttribute("student", new Student());
+        return "student-form";
     }
 }
 

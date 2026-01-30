@@ -28,5 +28,8 @@ public class StudentService {
     public void delete(Integer id) {
         repository.deleteById(id);
     }
+    public List<Student> searchByName(String name) {
+        return repository.findByNameContainingIgnoreCase(name);
+    }
 }
 
